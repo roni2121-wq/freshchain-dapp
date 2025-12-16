@@ -1,0 +1,38 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f7f7;
+  padding: 30px;
+}
+
+h1 {
+  color: #2c7a7b;
+}
+
+input, select {
+  display: block;
+  width: 300px;
+  padding: 8px;
+  margin: 6px 0;
+}
+
+button {
+  background: #2c7a7b;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #225e5d;
+}
+
+.btn-group button {
+  display: inline-block;
+  margin-right: 5px;
+}
+
+#qrcode {
+  margin-top: 15px;
+}

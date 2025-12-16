@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FreshChain</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ethers -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+
+  <!-- QR CODE LIBRARY (EKLENEN) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<h1>FreshChain</h1>
+<p>Blockchain-based Food Supply Chain & Traceability System</p>
+
+<button id="connectBtn">Connect MetaMask</button>
+<p id="walletStatus">Wallet: not connected</p>
+
+<hr />
+
+<h2>Admin – Register Roles</h2>
+<input id="roleAddress" placeholder="Ethereum Address (0x...)" />
+<div class="btn-group">
+  <button onclick="registerProducer()">Register Producer</button>
+  <button onclick="registerTransporter()">Register Transporter</button>
+  <button onclick="registerDistributor()">Register Distributor</button>
+  <button onclick="registerRetailer()">Register Retailer</button>
+</div>
+
+<hr />
+
+<h2>Producer – Create Batch</h2>
+<input id="batchId" placeholder="Batch ID" />
+<input id="productName" placeholder="Product Name (e.g. Apples)" />
+<input id="quantity" placeholder="Quantity" />
+<button onclick="createBatch()">Create Batch</button>
+
+<hr />
+
+<h2>Sensor – Add Data</h2>
+<input id="sensorBatchId" placeholder="Batch ID" />
+<input id="temperature" placeholder="Temperature" />
+<input id="humidity" placeholder="Humidity" />
+<input id="location" placeholder="Location (e.g. Istanbul)" />
+<button onclick="addSensorData()">Add Sensor Data</button>
+
+<hr />
+
+<h2>Distributor – Mark As Arrived</h2>
+<input id="arrivedBatchId" placeholder="Batch ID" />
+<select id="inspection">
+  <option value="true">Inspection Passed</option>
+  <option value="false">Inspection Failed</option>
+</select>
+<button onclick="markAsArrived()">Mark As Arrived</button>
+
+<hr />
+
+<h2>Transfer Ownership</h2>
+<input id="transferBatchId" placeholder="Batch ID" />
+<input id="newOwner" placeholder="New Owner Address (0x...)" />
+<button onclick="transferOwnership()">Transfer</button>
+
+<hr />
+
+<!-- ✅ QR CODE SECTION (YENİ) -->
+<h2>QR Code – Product Tracking</h2>
+<p>Generate a QR code for tracking a batch.</p>
+
+<input id="qrBatchId" placeholder="Batch ID (e.g. 1)" />
+<button onclick="generateQR()">Generate QR Code</button>
+
+<div id="qrcode"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
